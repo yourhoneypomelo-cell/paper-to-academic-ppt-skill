@@ -1,0 +1,249 @@
+{
+  "schema_bundle_version": "p2s.schemas.v2",
+  "description": "Consolidated 3 JSON Schemas (slide_plan_v2, edit_patch_v2, result_contract_v2) plus empty runtime output templates.",
+  "schemas": {
+    "slide_plan_v2": {
+      "type": "object",
+      "required": ["schema_version", "mode", "slides"],
+      "properties": {
+        "schema_version": {"const": "p2s.slide_plan.v2"},
+        "mode": {"const": "create"},
+        "audience": {
+          "type": "string",
+          "enum": ["group_meeting", "conference_oral", "thesis_defense", "grant_cross_disc"]
+        },
+        "paper_type": {"type": "string", "enum": ["empirical", "survey", "theory"]},
+        "deck_title": {"type": "string"},
+        "duration_min": {"type": "number"},
+        "language": {"type": "string", "enum": ["en", "zh", "bilingual"]},
+        "slides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slide_index", "slide_role", "archetype", "claim_title"],
+            "properties": {
+              "slide_index": {"type": "integer", "minimum": 1},
+              "slide_role": {
+                "type": "string",
+                "enum": [
+                  "cover", "section_divider", "agenda", "motivation_problem",
+                  "key_idea_overview", "method", "method_formulation", "experimental_setup",
+                  "main_results", "ablation_or_analysis", "limitations_threats",
+                  "conclusion_takeaways", "backup_qa", "references", "qa"
+                ]
+              },
+              "archetype": {
+                "type": "string",
+                "enum": ["L1", "L2", "L2-left", "L2-right", "L3", "L4", "L5", "L6", "L7", "L8"]
+              },
+              "kicker": {"type": "string"},
+              "claim_title": {"type": "string"},
+              "subtitle": {"type": "string"},
+              "bullets": {"type": "array", "items": {"type": "string"}},
+              "left_column": {"type": "object"},
+              "right_column": {"type": "object"},
+              "figures": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "figure_id": {"type": "string"},
+                    "caption_short": {"type": "string"},
+                    "path": {"type": "string"}
+                  }
+                }
+              },
+              "table": {
+                "type": "object",
+                "properties": {
+                  "table_id": {"type": "string"},
+                  "headers": {"type": "array", "items": {"type": "string"}},
+                  "rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}},
+                  "highlight_row_index": {"type": "integer"},
+                  "footnote": {"type": "string"}
+                }
+              },
+              "chart": {
+                "type": "object",
+                "properties": {
+                  "title": {"type": "string"},
+                  "chart_type": {"type": "string", "enum": ["column", "bar", "line"]},
+                  "categories": {"type": "array", "items": {"type": "string"}},
+                  "series": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["name", "values"],
+                      "properties": {
+                        "name": {"type": "string"},
+                        "values": {"type": "array", "items": {"type": "number"}}
+                      }
+                    }
+                  },
+                  "y_axis_label": {"type": "string"},
+                  "zero_baseline": {"type": "boolean"}
+                }
+              },
+              "pipeline_stages": {
+                "type": "array",
+                "items": {"type": "object", "required": ["label"], "properties": {"label": {"type": "string"}, "detail": {"type": "string"}}}
+              },
+              "equation": {
+                "type": "object",
+                "properties": {
+                  "latex": {"type": "string"},
+                  "unicode_fallback": {"type": "string"},
+                  "callouts": {"type": "array", "items": {"type": "string"}}
+                }
+              },
+              "kpi_cards": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["value", "label"],
+                  "properties": {"value": {"type": "string"}, "delta": {"type": "string"}, "label": {"type": "string"}}
+                }
+              },
+              "synthesis_strip": {"type": "string"},
+              "footnote": {"type": "string"},
+              "notes": {
+                "type": "object",
+                "properties": {
+                  "opening": {"type": "string"},
+                  "transition": {"type": "string"},
+                  "emphasis": {"type": "string"},
+                  "backup_qa": {"type": "string"},
+                  "pacing_sec": {"type": "integer", "minimum": 10}
+                }
+              },
+              "talk_script_prose": {"type": "string"},
+              "evidence_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["evidence_type", "attribution"],
+                  "properties": {
+                    "item_id": {"type": "string"},
+                    "block_id": {"type": "string"},
+                    "figure_id": {"type": "string"},
+                    "table_id": {"type": "string"},
+                    "quote_hint": {"type": "string"},
+                    "evidence_type": {
+                      "type": "string",
+                      "enum": [
+                        "experimental_data", "table_summary", "schematic_diagram",
+                        "method_architecture", "equation", "qualitative_claim", "limitation"
+                      ]
+                    },
+                    "attribution": {
+                      "type": "string",
+                      "enum": ["this_paper", "prior_work", "external_baseline"]
+                    },
+                    "source_modality": {"type": "string", "enum": ["M1", "M2", "M3", "M4"]},
+                    "source_file": {"type": "string"},
+                    "pdf_page_span": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+                    "printed_page": {"type": ["string", "null"]},
+                    "section": {"type": "string"},
+                    "ref_label": {"type": "string"},
+                    "quote": {"type": "string"},
+                    "quote_translation": {"type": ["string", "null"]},
+                    "table_coord": {"type": ["object", "null"]},
+                    "numbers": {"type": "array", "items": {"type": "object"}},
+                    "media_part": {"type": ["string", "null"]},
+                    "crop_sha256": {"type": ["string", "null"]},
+                    "bbox_norm": {"type": ["array", "null"]}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "edit_patch_v2": {
+      "type": "object",
+      "required": ["schema_version", "mode"],
+      "properties": {
+        "schema_version": {"const": "p2s.edit_patch.v2"},
+        "mode": {"const": "edit"},
+        "untouched_by_default": {"type": "boolean"},
+        "locked_slide_ids": {"type": "array", "items": {"type": "integer"}},
+        "text_edits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slide_id", "shape_path", "old_str", "new_str"],
+            "properties": {
+              "slide_id": {"type": "integer"},
+              "shape_path": {"type": "array", "items": {"type": "integer"}, "minItems": 1},
+              "paragraph_index": {"type": "integer"},
+              "old_str": {"type": "string"},
+              "new_str": {"type": "string"},
+              "occurrence": {"type": "integer", "minimum": 0},
+              "allow_hlink_merge": {"type": "boolean"},
+              "reason": {"type": "string"}
+            }
+          }
+        },
+        "table_edits": {"type": "array", "items": {"type": "object"}},
+        "chart_edits": {"type": "array", "items": {"type": "object"}},
+        "notes_edits": {"type": "array", "items": {"type": "object"}},
+        "image_replacements": {"type": "array", "items": {"type": "object"}},
+        "insert_slides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["temp_id", "slide_spec"],
+            "properties": {"temp_id": {"type": "string"}, "slide_spec": {"type": "object"}}
+          }
+        },
+        "delete_slide_ids": {"type": "array", "items": {"type": "integer"}},
+        "reorder_slides": {"type": "array", "items": {"type": ["integer", "string"]}},
+        "evidence_updates": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "result_contract_v2": {
+      "type": "object",
+      "required": ["case_id", "skill_audit"],
+      "properties": {
+        "case_id": {"type": "string"},
+        "status": {"type": "string"},
+        "primary_result": {"type": "object"},
+        "sources": {"type": "array"},
+        "uncertainty": {"type": "array"},
+        "change_records": {"type": "array"},
+        "partial_limits": {"type": "array"},
+        "skill_audit": {
+          "type": "object",
+          "required": ["schema_version", "parse", "case_status", "issues_by_taxonomy", "verification"],
+          "properties": {
+            "schema_version": {"const": "p2s.result.v2"},
+            "case_status": {"enum": ["complete", "partial", "incomplete", "blocked", "failed"]}
+          }
+        }
+      }
+    }
+  },
+  "templates": {
+    "evidence_map_empty": {
+      "schema_version": "p2s.evidence_map.v2",
+      "case_id": "",
+      "slides": []
+    },
+    "page_gold_checklist_empty": {
+      "schema_version": "p2s.page_gold_checklist.v2",
+      "case_id": "",
+      "criteria": [
+        "assertion_title",
+        "verbatim_quote_hit",
+        "all_numbers_verified",
+        "valid_fig_table_refs",
+        "evidence_type_and_attribution_ok",
+        "notes_non_repeating",
+        "typography_and_layout_ok",
+        "render_frame_valid"
+      ],
+      "slides": []
+    }
+  }
+}
